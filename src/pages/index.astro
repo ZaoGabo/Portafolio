@@ -1,0 +1,32 @@
+---
+import { PageWrapper } from '../components/page-wrapper';
+import { Header } from '../components/header';
+import { Hero } from '../components/hero';
+import { About } from '../components/about';
+import { Projects } from '../components/projects';
+import { Services } from '../components/services';
+import { Footer } from '../components/footer';
+import '../styles/globals.css';
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Portafolio de ZaoGabo</title>
+  </head>
+  <body>
+    <PageWrapper client:load>
+      <Header client:load />
+      <main>
+        <Hero client:visible />
+        <About client:visible />
+        <Projects client:visible />
+        <Services client:visible />
+      </main>
+      <Footer />
+    </PageWrapper>
+  </body>
+</html>
