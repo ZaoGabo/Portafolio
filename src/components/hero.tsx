@@ -55,16 +55,16 @@ export function Hero() {
         {/* Columna izquierda - Información */}
         <div className="space-y-6 sm:space-y-8 animate-fade-up text-center lg:text-left">
           <div className="space-y-3 sm:space-y-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight transform transition-all duration-700 hover:scale-105">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight transform transition-all duration-700 hover:scale-105 text-gray-900 dark:text-white">
               Hola, soy{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 to-gray-600 animate-pulse">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-900 dark:from-blue-400 to-gray-600 dark:to-purple-400 animate-pulse">
                 ZaoGabo
               </span>
             </h1>
 
             <div className="relative animate-fade-up-delay-200 flex justify-center lg:justify-start">
               <div
-                className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-gray-900 bg-gradient-to-r from-gray-50 to-gray-100 px-3 py-2 sm:px-4 sm:py-3 md:px-6 md:py-4 rounded-lg border border-gray-200 shadow-sm transition-opacity duration-300 inline-block whitespace-nowrap"
+                className="text-xl sm:text-2xl md:text-3xl font-mono font-bold text-gray-900 dark:text-white bg-gradient-to-r from-gray-50 dark:from-gray-800 to-gray-100 dark:to-gray-900 px-3 py-2 sm:px-4 sm:py-3 md:px-6 md:py-4 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm transition-opacity duration-300 inline-block whitespace-nowrap"
                 style={{ opacity }}
               >
                 {displayedText}
@@ -73,8 +73,8 @@ export function Hero() {
             </div>
           </div>
 
-          <p className="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light tracking-wide transform transition-all duration-700 hover:translate-x-2 hover:text-gray-900">
-            Soy estudiante de <span className="font-semibold text-gray-900 bg-gradient-to-r from-gray-100 to-transparent px-2 py-1 rounded">Ingeniería de Sistemas</span> y desarrollador web. Me
+          <p className="text-base sm:text-lg lg:text-xl text-gray-700 dark:text-gray-200 leading-relaxed max-w-xl mx-auto lg:mx-0 font-light tracking-wide transform transition-all duration-700 hover:translate-x-2 hover:text-gray-900 dark:hover:text-white">
+            Soy estudiante de <span className="font-semibold text-gray-900 dark:text-white bg-gradient-to-r from-gray-100 dark:from-gray-800 to-transparent px-2 py-1 rounded">Ingeniería de Sistemas</span> y desarrollador web. Me
             apasiona crear, aprender y llevar mis ideas a la realidad a través
             de la programación y creatividad.
           </p>
@@ -128,7 +128,7 @@ export function Hero() {
           </div>
 
           <div className="border-t border-gray-200 pt-6 sm:pt-8 transform transition-all duration-500 hover:border-gray-300">
-            <p className="text-xs font-semibold text-gray-500 mb-3 tracking-widest uppercase hover:text-gray-900 transition-colors duration-300 text-center lg:text-left">
+            <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3 tracking-widest uppercase hover:text-gray-900 dark:hover:text-white transition-colors duration-300 text-center lg:text-left">
               Sígueme
             </p>
             <div className="flex gap-4 justify-center lg:justify-start">

@@ -7,6 +7,7 @@ import { Skills } from '../components/skills';
 import { Certifications } from '../components/certifications';
 import { Projects } from '../components/projects';
 import { Services } from '../components/services';
+import { DarkModeToggle } from '../components/dark-mode-toggle';
 import { Footer } from '../components/footer';
 import '../styles/globals.css';
 ---
@@ -22,6 +23,7 @@ import '../styles/globals.css';
   <body>
     <PageWrapper client:load>
       <Header client:load />
+      <DarkModeToggle client:load />
       <main>
         <Hero client:visible />
         <About client:visible />
