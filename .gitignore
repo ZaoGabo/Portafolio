@@ -24,3 +24,6 @@ dist/
 
 # Amazon Q rules
 .amazonq/
+
+# TODO files
+IMAGENES-EMOJIS-TODO.md

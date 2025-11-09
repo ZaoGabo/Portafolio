@@ -66,7 +66,7 @@ export function About() {
                  opacity: 0 
                }}>
             <h3 className="text-2xl font-bold text-gray-900 mb-3">
-              ZaoGabo
+              Esteban Terán (ZaoGabo)
             </h3>
             <p className="text-lg text-gray-600 leading-relaxed">
               Estudiante de Ingeniería de Sistemas en la PUCE. Disfruto construyendo experiencias web y móviles con un enfoque en datos, automatización y juegos competitivos.
@@ -104,44 +104,13 @@ export function About() {
               <p className="hover:text-gray-900 transition-colors">
                 Arquitectura de software, buenas prácticas de ingeniería, IA para automatización y análisis de datos.
               </p>
+              <p className="hover:text-gray-900 transition-colors">
+                Fuera del código: ver películas y series como The Office, jugar videojuegos y convivir con amigos.
+              </p>
             </div>
           </div>
 
-          <div className="transform transition-all duration-700 ease-out" 
-               style={{ 
-                 animation: isVisible ? 'fadeUp 0.8s ease-out 0.7s forwards' : 'none',
-                 opacity: 0 
-               }}>
-            <h4 className="text-xl font-bold text-gray-900 mb-3 flex items-center gap-2">
-              <span className="inline-block w-1 h-6 bg-gray-900 rounded-full animate-pulse" /> Habilidades Técnicas
-            </h4>
-            <div className="flex flex-wrap gap-2">
-              {[
-                "HTML",
-                "CSS",
-                "JavaScript",
-                "Python",
-                "React",
-                "Vite",
-                "Flask",
-                "PyTorch",
-                "Streamlit",
-                "Bootstrap",
-                "Tailwind"
-              ].map((skill, index) => (
-                <span
-                  key={skill}
-                  className="px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-900 hover:text-white hover:scale-110 transition-all duration-300 transform hover:rotate-1"
-                  style={{
-                    animation: isVisible ? `fadeUp 0.5s ease-out ${0.8 + index * 0.05}s forwards` : 'none',
-                    opacity: 0
-                  }}
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
+
         </div>
       </div>
     </section>
