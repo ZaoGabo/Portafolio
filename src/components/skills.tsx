@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Code2, Database, Wrench, Palette } from "lucide-react";
+import { skillsData } from "../data/portfolio";
 
 export function Skills() {
   const [isVisible, setIsVisible] = useState(false);
@@ -26,70 +27,27 @@ export function Skills() {
     };
   }, []);
 
-  const skillCategories = [
-    {
-      title: "Frontend",
-      icon: <Code2 size={32} />,
-      skills: [
-        { name: "HTML", learning: false },
-        { name: "CSS", learning: false },
-        { name: "JavaScript", learning: false },
-        { name: "React", learning: false },
-        { name: "React Native", learning: true },
-        { name: "Vite", learning: true },
-        { name: "Tailwind", learning: false },
-        { name: "Bootstrap", learning: false },
-        { name: "Astro", learning: true }
-      ],
-      color: "from-blue-500 to-cyan-500"
-    },
-    {
-      title: "Backend & Data",
-      icon: <Database size={32} />,
-      skills: [
-        { name: "Python", learning: false },
-        { name: "Java", learning: true },
-        { name: "Flask", learning: true },
-        { name: "PyTorch", learning: false },
-        { name: "Streamlit", learning: false },
-        { name: "SQL", learning: true }
-      ],
-      color: "from-green-500 to-emerald-500"
-    },
-    {
-      title: "Herramientas",
-      icon: <Wrench size={32} />,
-      skills: [
-        { name: "Git", learning: false },
-        { name: "GitHub", learning: false },
-        { name: "VS Code", learning: false },
-        { name: "Android Studio", learning: true },
-        { name: "JetBrains", learning: true },
-        { name: "Windsurf", learning: true },
-        { name: "npm", learning: false }
-      ],
-      color: "from-orange-500 to-red-500"
-    },
-    {
-      title: "Diseño",
-      icon: <Palette size={32} />,
-      skills: [
-        { name: "UI/UX", learning: true },
-        { name: "Responsive Design", learning: false },
-        { name: "Figma", learning: true },
-        { name: "Google Stitch", learning: true }
-      ],
-      color: "from-purple-500 to-pink-500"
+  const getIcon = (title: string) => {
+    switch (title) {
+      case "Frontend":
+        return <Code2 size={32} />;
+      case "Backend & Data":
+        return <Database size={32} />;
+      case "Herramientas":
+        return <Wrench size={32} />;
+      case "Diseño":
+        return <Palette size={32} />;
+      default:
+        return <Code2 size={32} />;
     }
-  ];
+  };
 
   return (
     <section
       ref={sectionRef}
       id="skills"
-      className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-20 bg-white dark:bg-gray-800 transition-all duration-1000 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-      }`}
+      className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-20 bg-white dark:bg-gray-800 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}
     >
       <div className="max-w-7xl w-full">
         <div className="text-center mb-12 sm:mb-16">
@@ -106,16 +64,15 @@ export function Skills() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {skillCategories.map((category, categoryIndex) => (
+          {skillsData.map((category, categoryIndex) => (
             <div
               key={category.title}
-              className={`bg-gray-50 dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 hover:border-gray-900 dark:hover:border-gray-500 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${
-                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-              }`}
+              className={`bg-gray-50 dark:bg-gray-900 rounded-3xl p-6 sm:p-8 border border-gray-200 dark:border-gray-700 hover:border-gray-900 dark:hover:border-gray-500 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                }`}
               style={{ transitionDelay: `${categoryIndex * 0.1}s` }}
             >
               <div className={`w-16 h-16 bg-gradient-to-br ${category.color} rounded-2xl flex items-center justify-center text-white mb-6 mx-auto transform hover:scale-110 hover:rotate-3 transition-all duration-300`}>
-                {category.icon}
+                {getIcon(category.title)}
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-4 text-center">
                 {category.title}
@@ -124,9 +81,8 @@ export function Skills() {
                 {category.skills.map((skill, skillIndex) => (
                   <span
                     key={skill.name}
-                    className={`relative px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-900 hover:text-white hover:scale-105 transition-all duration-300 ${
-                      isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
-                    } ${skill.learning ? "border-blue-300 dark:border-blue-500" : ""}`}
+                    className={`relative px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium hover:bg-gray-900 hover:text-white hover:scale-105 transition-all duration-300 ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
+                      } ${skill.learning ? "border-blue-300 dark:border-blue-500" : ""}`}
                     style={{ transitionDelay: `${categoryIndex * 0.1 + skillIndex * 0.05}s` }}
                   >
                     {skill.name}

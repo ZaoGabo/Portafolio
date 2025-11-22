@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { projectsData } from "../data/portfolio";
 
 export function Projects() {
   const [isVisible, setIsVisible] = useState(false);
@@ -25,46 +26,12 @@ export function Projects() {
     };
   }, []);
 
-  const projects = [
-    {
-      id: 1,
-      title: "Sensai Games",
-      description:
-        "Sitio público con guías competitivas, tablas de sensibilidad y rutinas de práctica para jugadores de Valorant.",
-      technologies: ["React", "Vite", "Tailwind"],
-      demo: "https://www.sensai.games/",
-      image: "/proyecto1.png",
-      showOnlyDemo: true,
-    },
-    {
-      id: 2,
-      title: "ZaoShop",
-      description:
-        "Proyecto universitario de comercio electrónico en evolución centrado en la accesibilidad y la persistencia.",
-      technologies: ["HTML5", "CSS3", "JavaScript ES6"],
-      github: "https://github.com/ZaoGabo/Pagina-Web-puce-",
-      image: "/proyecto2.png",
-      showOnlyDemo: false,
-    },
-    {
-      id: 3,
-      title: "Custom Character Recognition",
-      description:
-        "Pipeline de visión por computadora que utiliza CNN para clasificar 94 caracteres, con entrenamiento automatizado y una aplicación Streamlit para pruebas en vivo.",
-      technologies: ["PyTorch", "NumPy", "Streamlit", "Python"],
-      github: "https://github.com/ZaoGabo/custom-char-recognition",
-      image: "/proyecto3.png",
-      showOnlyDemo: false,
-    },
-  ];
-
   return (
     <section
       ref={sectionRef}
       id="proyectos"
-      className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-20 bg-white dark:bg-gray-800 transition-all duration-1000 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-      }`}
+      className={`min-h-screen flex items-center justify-center px-4 sm:px-6 py-20 bg-white dark:bg-gray-800 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        }`}
     >
       <div className="max-w-7xl w-full">
         <div className="text-center mb-12 sm:mb-16">
@@ -77,23 +44,24 @@ export function Projects() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {projects.map((project, index) => (
+          {projectsData.map((project, index) => (
             <a
               key={project.id}
               href={project.showOnlyDemo ? project.demo : project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-gray-900 dark:hover:border-gray-500 transition-all duration-500 hover:-translate-y-2 transform cursor-pointer block ${
-                isVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-10 opacity-0"
-              }`}
+              className={`group bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl hover:border-gray-900 dark:hover:border-gray-500 transition-all duration-500 hover:-translate-y-2 transform cursor-pointer block ${isVisible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-10 opacity-0"
+                }`}
               style={{ transitionDelay: `${index * 0.1}s` }}
             >
               <div className="h-64 overflow-hidden bg-gray-100 relative">
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
