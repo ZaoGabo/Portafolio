@@ -70,7 +70,7 @@ export const heroData: HeroData = {
   name: "ZaoGabo",
   phrases: [
     "Estudiante de Ingeniería de Sistemas",
-    "Desarrollador de Software"
+    "Machine Learning & Web Developer"
   ],
   socialLinks: {
     instagram: "https://instagram.com/ZaoGabo",
@@ -140,7 +140,7 @@ export const projectsData: Project[] = [
     description: "Sitio público con guías competitivas, tablas de sensibilidad y rutinas de práctica para jugadores de Valorant.",
     technologies: ["React", "Vite", "Tailwind"],
     demo: "https://www.sensai.games/",
-    image: "/proyecto1.png",
+    image: "/sensai_games.png",
     showOnlyDemo: true
   },
   {
@@ -149,7 +149,7 @@ export const projectsData: Project[] = [
     description: "Proyecto universitario de comercio electrónico en evolución centrado en la accesibilidad y la persistencia.",
     technologies: ["HTML5", "CSS3", "JavaScript ES6"],
     github: "https://github.com/ZaoGabo/Pagina-Web-puce-",
-    image: "/proyecto2.png",
+    image: "/zaoshop.png",
     showOnlyDemo: false
   },
   {
@@ -158,7 +158,7 @@ export const projectsData: Project[] = [
     description: "Pipeline de visión por computadora que utiliza CNN para clasificar 94 caracteres, con entrenamiento automatizado y una aplicación Streamlit para pruebas en vivo.",
     technologies: ["PyTorch", "NumPy", "Streamlit", "Python"],
     github: "https://github.com/ZaoGabo/custom-char-recognition",
-    image: "/proyecto3.png",
+    image: "/ccr.jpg",
     showOnlyDemo: false
   }
 ];
