@@ -53,7 +53,7 @@ export interface Certification {
 
 export const aboutData: AboutData = {
   name: "Esteban Terán (ZaoGabo)",
-  image: "/me2.jpg",
+  image: "/about-me.jpg",
   description: "Estudiante de Ingeniería de Sistemas en la PUCE. Disfruto construyendo experiencias web y móviles con un enfoque en datos, automatización y juegos competitivos.",
   education: {
     university: "Pontificia Universidad Católica del Ecuador (PUCE)",
